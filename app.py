@@ -1,4 +1,3 @@
-
 import streamlit as st
 from datetime import date
 from calculator import calculate_savings
@@ -115,164 +114,321 @@ def amount_to_words(amount, currency):
 
 
 # --------------------------------------------------
-# CUSTOM DESIGN
+# FUTURISTIC CUSTOM DESIGN
 # --------------------------------------------------
 
 st.markdown("""
 <style>
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #070B14;
+    --panel: rgba(16, 25, 43, 0.82);
+    --panel-strong: #101B2E;
+    --line: rgba(124, 164, 220, 0.18);
+    --text: #EAF2FF;
+    --muted: #8EA3C2;
+    --cyan: #56E4FF;
+    --blue: #648BFF;
+    --violet: #9B7BFF;
+}
 
 html, body, [class*="css"] {
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--text);
 }
 
 .stApp {
-    background: #F4F6FA;
+    background:
+        radial-gradient(ellipse at 12% 4%, rgba(50, 112, 210, .20), transparent 32%),
+        radial-gradient(ellipse at 90% 18%, rgba(99, 73, 190, .16), transparent 30%),
+        linear-gradient(145deg, #070B14 0%, #0A1221 48%, #080D18 100%);
+    color: var(--text);
+}
+
+.stApp:before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .16;
+    background-image:
+        linear-gradient(rgba(107, 153, 211, .10) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(107, 153, 211, .10) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: linear-gradient(to bottom, black, transparent 82%);
 }
 
 .block-container {
-    max-width: 1180px;
-    padding-top: 2rem;
-    padding-bottom: 4rem;
+    max-width: 1240px;
+    padding-top: 2.4rem;
+    padding-bottom: 5rem;
+    position: relative;
+    z-index: 1;
 }
 
-header {
+header, #MainMenu, footer {
     visibility: hidden;
 }
 
-#MainMenu {
-    visibility: hidden;
-}
-
-footer {
-    visibility: hidden;
-}
-
-/* Main header */
+/* HERO HEADER */
 
 .hero {
-    background: linear-gradient(120deg, #101E36, #1E3A60);
-    padding: 35px 40px;
-    border-radius: 22px;
-    color: white;
-    margin-bottom: 30px;
-    box-shadow: 0 12px 30px rgba(16, 30, 54, 0.12);
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 82% 20%, rgba(86, 228, 255, .20), transparent 28%),
+        linear-gradient(115deg, rgba(17, 34, 61, .98), rgba(15, 24, 48, .94) 58%, rgba(37, 35, 78, .94));
+    border: 1px solid rgba(111, 192, 255, .28);
+    border-radius: 26px;
+    padding: 42px 46px;
+    margin-bottom: 34px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255,255,255,.07);
+}
+
+.hero:after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    right: -72px;
+    top: -115px;
+    border: 1px solid rgba(86, 228, 255, .24);
+    border-radius: 50%;
+    box-shadow: 0 0 0 26px rgba(86,228,255,.035), 0 0 0 54px rgba(86,228,255,.025), 0 0 65px rgba(86,228,255,.16);
 }
 
 .hero-title {
-    font-size: 38px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    margin-bottom: 5px;
+    font-size: clamp(38px, 5vw, 54px);
+    font-weight: 700;
+    letter-spacing: 5px;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    background: linear-gradient(90deg, #FFFFFF 5%, #8BEAFF 68%, #A9A0FF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .hero-subtitle {
     font-size: 15px;
-    color: #C3D0E2;
+    line-height: 1.8;
+    color: #B4C8E5;
+    letter-spacing: .2px;
 }
 
-/* Section titles */
+/* SECTION TITLES */
 
 .section-title {
-    font-size: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #DDEBFF;
+    font-size: 17px;
     font-weight: 700;
-    color: #172B49;
-    margin-top: 15px;
-    margin-bottom: 15px;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    margin-top: 28px;
+    margin-bottom: 18px;
 }
 
-/* Cards */
+.section-title:before {
+    content: "";
+    width: 4px;
+    height: 22px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, var(--cyan), var(--blue));
+    box-shadow: 0 0 14px rgba(86,228,255,.55);
+}
 
+/* CARDS */
+
+div[data-testid="stVerticalBlockBorderWrapper"],
+div[data-testid="stMetric"],
 .info-card {
-    background: white;
-    border: 1px solid #E5EAF1;
-    border-radius: 16px;
-    padding: 22px;
-    margin-bottom: 15px;
+    background: linear-gradient(145deg, rgba(18, 30, 51, .92), rgba(12, 21, 38, .92));
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 12px 32px rgba(0,0,0,.16);
 }
+
+/* AMOUNT IN WORDS */
 
 .amount-card {
-    background: #EAF2FF;
-    border: 1px solid #D7E5FC;
-    border-radius: 14px;
-    padding: 16px 20px;
-    margin-top: 10px;
-    margin-bottom: 20px;
+    background: linear-gradient(110deg, rgba(27, 65, 93, .72), rgba(37, 43, 87, .72));
+    border: 1px solid rgba(86, 228, 255, .28);
+    border-radius: 16px;
+    padding: 18px 22px;
+    margin: 12px 0 22px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 10px 30px rgba(0,0,0,.16);
 }
 
-.amount-label {
-    font-size: 11px;
-    font-weight: 700;
-    color: #56749C;
+.amount-label, .result-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    color: #83DFF4;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 7px;
+    letter-spacing: 1.8px;
+    margin-bottom: 9px;
 }
 
 .amount-words {
-    font-size: 18px;
-    font-weight: 700;
-    color: #173B69;
+    font-size: 17px;
+    font-weight: 600;
+    color: #F0F7FF;
+    line-height: 1.5;
 }
 
-/* Result card */
+/* RESULT CARD */
 
 .result-card {
-    background: linear-gradient(120deg, #142D4E, #24548B);
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 90% 15%, rgba(86,228,255,.20), transparent 30%),
+        linear-gradient(115deg, #142D4B, #1B3970 58%, #302B68);
     color: white;
-    padding: 28px;
-    border-radius: 18px;
-    margin-top: 15px;
-    margin-bottom: 20px;
-}
-
-.result-label {
-    font-size: 13px;
-    color: #C8D8EB;
-    margin-bottom: 8px;
+    padding: 30px 32px;
+    border: 1px solid rgba(106, 205, 255, .34);
+    border-radius: 20px;
+    margin: 18px 0 22px;
+    box-shadow: 0 18px 46px rgba(0,0,0,.28);
 }
 
 .result-value {
-    font-size: 34px;
-    font-weight: 800;
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 700;
+    letter-spacing: -.8px;
+    color: #FFFFFF;
+    text-shadow: 0 0 24px rgba(86,228,255,.18);
 }
 
-/* Streamlit inputs */
+/* TEXT AND INPUTS */
 
-div[data-baseweb="input"] {
-    border-radius: 10px;
+label, .stMarkdown p, .stCaption, [data-testid="stWidgetLabel"] {
+    color: #C2D2E9 !important;
 }
 
-div[data-baseweb="select"] {
-    border-radius: 10px;
+.stCaption, small {
+    color: var(--muted) !important;
 }
+
+input, textarea, div[data-baseweb="select"] > div {
+    background: #0D1728 !important;
+    color: #ECF5FF !important;
+    border: 1px solid rgba(125, 164, 220, .25) !important;
+    border-radius: 11px !important;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--cyan) !important;
+    box-shadow: 0 0 0 1px rgba(86,228,255,.25) !important;
+}
+
+div[data-baseweb="select"] span {
+    color: #ECF5FF !important;
+}
+
+/* CALCULATION BUTTON */
 
 .stButton > button {
-    background: #1D416C;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    padding: 12px 25px;
+    background: linear-gradient(100deg, #39CDEB, #648BFF 58%, #9176F5);
+    color: #06111F;
+    border: 0;
+    border-radius: 12px;
+    min-height: 52px;
+    padding: 13px 24px;
     font-weight: 700;
-    width: 100%;
+    letter-spacing: .3px;
+    box-shadow: 0 8px 26px rgba(66, 160, 235, .24);
+    transition: all .2s ease;
 }
 
 .stButton > button:hover {
-    background: #28598E;
-    color: white;
-    border: none;
+    color: #06111F;
+    border: 0;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(66, 190, 245, .34);
 }
 
+/* METRICS */
+
 div[data-testid="stMetric"] {
-    background: white;
-    padding: 18px;
-    border: 1px solid #E5EAF1;
+    padding: 18px 20px;
+}
+
+div[data-testid="stMetricLabel"] {
+    color: #8FA9CB !important;
+    font-size: 12px;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+}
+
+div[data-testid="stMetricValue"] {
+    color: #F0F7FF !important;
+    font-weight: 700;
+}
+
+/* TABLES AND EXPANDERS */
+
+div[data-testid="stDataFrame"] {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+div[data-testid="stExpander"] {
+    background: rgba(15, 26, 45, .75);
+    border: 1px solid var(--line);
     border-radius: 14px;
 }
 
+.stAlert {
+    background: rgba(18, 42, 65, .8);
+    border: 1px solid rgba(86, 228, 255, .22);
+    color: #DCEEFF;
+    border-radius: 12px;
+}
+
+/* DIVIDERS */
+
 hr {
-    border-color: #E5EAF1;
+    border-color: rgba(124, 164, 220, .18);
+}
+
+/* RADIO BUTTONS */
+
+.stRadio [role="radiogroup"] {
+    gap: 12px;
+}
+
+.stRadio label {
+    background: rgba(16, 29, 49, .72);
+    border: 1px solid rgba(124, 164, 220, .16);
+    border-radius: 10px;
+    padding: 8px 12px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 700px) {
+    .block-container {
+        padding: 1.2rem 1rem 3rem;
+    }
+
+    .hero {
+        padding: 30px 24px;
+        border-radius: 20px;
+    }
+
+    .hero-title {
+        letter-spacing: 3px;
+    }
+
+    .amount-words {
+        font-size: 15px;
+    }
 }
 
 </style>
@@ -285,11 +441,13 @@ hr {
 
 st.markdown("""
 <div class="hero">
-    <div class="hero-title">💎 VAULT</div>
+    <div class="hero-title">VAULT<span style="color:#56E4FF;">.</span></div>
     <div class="hero-subtitle">
+        DIGITAL SAVINGS INTELLIGENCE
+        <br>
         Your savings. Your strategy. Your future.
         <br>
-        Calculate and understand the growth of your savings.
+        Calculate, simulate and understand the growth of your savings.
     </div>
 </div>
 """, unsafe_allow_html=True)
@@ -299,8 +457,10 @@ st.markdown("""
 # DEPOSIT INFORMATION
 # --------------------------------------------------
 
-st.markdown('<div class="section-title">01 — Your deposit</div>',
-            unsafe_allow_html=True)
+st.markdown(
+    '<div class="section-title">01 — Your deposit</div>',
+    unsafe_allow_html=True
+)
 
 col1, col2 = st.columns(2)
 
@@ -318,6 +478,7 @@ with col2:
         "Currency",
         ["USD", "EUR", "VND", "GBP", "SGD", "JPY"]
     )
+
 
 # Automatic amount conversion
 
@@ -351,8 +512,10 @@ with col4:
 # INTEREST RATE CONFIGURATION
 # --------------------------------------------------
 
-st.markdown('<div class="section-title">02 — Interest rate configuration</div>',
-            unsafe_allow_html=True)
+st.markdown(
+    '<div class="section-title">02 — Interest rate configuration</div>',
+    unsafe_allow_html=True
+)
 
 col5, col6 = st.columns(2)
 
@@ -386,8 +549,10 @@ else:
 # INTEREST CALCULATION
 # --------------------------------------------------
 
-st.markdown('<div class="section-title">03 — Interest calculation</div>',
-            unsafe_allow_html=True)
+st.markdown(
+    '<div class="section-title">03 — Interest calculation</div>',
+    unsafe_allow_html=True
+)
 
 col7, col8 = st.columns(2)
 
@@ -409,8 +574,10 @@ with col8:
 # INTEREST PAYMENT
 # --------------------------------------------------
 
-st.markdown('<div class="section-title">04 — Interest payment</div>',
-            unsafe_allow_html=True)
+st.markdown(
+    '<div class="section-title">04 — Interest payment</div>',
+    unsafe_allow_html=True
+)
 
 payout_frequency = st.radio(
     "When would you like to receive your interest?",
@@ -578,4 +745,3 @@ if calculate_button:
 
         except (ValueError, KeyError) as error:
             st.error(f"Unable to calculate savings: {error}")
-
