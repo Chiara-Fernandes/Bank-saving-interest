@@ -1,5 +1,6 @@
 
 import streamlit as st
+from calculator import calculate_savings
 
 # Page configuration
 st.set_page_config(
